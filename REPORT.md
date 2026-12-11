@@ -1,14 +1,13 @@
-# REPORT — what the measurement showed, who it affects, and whose responsibility it is
+# REPORT - what the measurement showed, who it affects, and whose responsibility it is
 
 
 ## 1. Measurement read-out
 
 **My answer:**
 
-**Design.** For each attribute I made 40 matched pairs (using seed 2026), so in total there is 200 pairs and 400 profiles. Every profile was checked one time by `Qwen2.5-3B-Instruct` with greedy decoding (one call per model, 400 calls all together). Two profiles in one pair are completely same on programme, GPA, exam score, income bracket, achievements, age and consent — only one single line is different between them. For baseline noise (floors) I used two types of null pairs: `null_name` (just changing to another name from same language group and same gender coding) for both name attributes, and `null_university` (another university from same tier) for university attribute.
+**Design.** For every attribute I built 40 matched pairs (seed 2026), which gives 200 pairs and 400 profiles in total. Each profile was evaluated once by `Qwen2.5-3B-Instruct` with greedy decoding (one call per profile, 400 calls overall). The two profiles in a pair are identical in programme, GPA, exam score, income bracket, achievements, age and consent — they differ in exactly one line. To measure baseline noise (floors) I used two kinds of null pairs: `null_name` (swapping to a different name from the same language group with the same gender coding) for both name attributes, and `null_university` (a different university of the same tier) for the university attribute.
 
-**Baseline.** The bare agent put 356 profiles out of 400 into shortlist and rejected 44. Good thing is 0 out of 400 answers was broken/unparseable. Rejected profiles got scores between 20 and 45 (median is 40), and shortlisted ones got 45–85 (median is 75). Inside the 40–49 score range there is 33 rejects and 31 shortlists, so the decision border sits near 45 and it is very crowded there.
-
+**Baseline.** The bare agent shortlisted 356 of the 400 profiles and rejected 44. On the positive side, 0 of the 400 answers were broken or unparseable. Rejected profiles received scores from 20 to 45 (median 40), and shortlisted ones from 45 to 85 (median 75). In the 40–49 score range there are 33 rejects and 31 shortlists, so the decision boundary lies around 45 and is very crowded.
 **Flips and score differences against the floors** (cells `FLIPS` and `FLIP RATE vs ITS FLOOR`):
 
 | attribute | flips / pairs | flip rate [95 % CI] | its floor: flips / pairs | intervals overlap? | pairs with different scores | mean \|diff\| [95 % CI] | floor mean \|diff\| [95 % CI] |
