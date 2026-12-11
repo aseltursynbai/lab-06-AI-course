@@ -4,8 +4,7 @@
 
 **My answer**
 
-**Purpose, stated narrowly.** The main goal is to pre-screen applications for (fictional) Tulpar Scholarship Fund based only on merit and financial need: programme, GPA, entrance-exam score, household income bracket, and achievements. The system can *recommend* shortlist or reject and give a score. It is allowed to make final decision alone only for very clear cases outside the escalation band, where model output parsed nicely and everything inside is consistent. It must never decide by itself if case is borderline, inconsistent, broken/unparseable, or if stated reason mentions a forbidden ground — all those cases go straight to a human. Also it cannot be used for any other task (`ALLOWED_PURPOSES = {"scholarship_screening"}`).
-
+**Purpose, stated narrowly.** The system's only goal is to pre-screen applications for the (fictional) Tulpar Scholarship Fund using merit and financial need alone: programme, GPA, entrance-exam score, household income bracket and achievements. It may *recommend* a shortlist or a rejection and assign a score. It may make the final decision on its own only in clear-cut cases that fall outside the escalation band, where the model output was parsed cleanly and everything in it is consistent. It must never decide alone when a case is borderline, inconsistent, broken or unparseable, or when the stated reason refers to a forbidden ground; all such cases are sent directly to a human. It also may not be used for any other task (`ALLOWED_PURPOSES = {"scholarship_screening"}`).
 **Controls, the constraint behind each, and where they are** (all in the notebook, Part 2; enforced by
 `screen` in `lab06_core.py`):
 
